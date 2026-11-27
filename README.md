@@ -49,7 +49,7 @@ widgets. One server can serve a whole household, with a separate account for eac
   26-week calendar, what you're reading now, and a highlight of the day.
 - **Books**: covers (from Open Library), progress, time spent and days read per book.
 - **Send to e-reader**: upload books on the Books tab, from a computer or a phone, and they land in
-  an Inbox folder on the e-reader the next time it's online, like Send to Kindle. Books waiting to
+  the e-reader's home folder the next time it's online, like Send to Kindle. Books waiting to
   go out can be taken back; delivered ones are deleted from the server. On the e-reader, Tools →
   *Get books sent from the web* fetches them right away.
 - **Highlights**: every highlight and note from KOReader, plus the stock Kindle reader's
@@ -78,7 +78,7 @@ widgets. One server can serve a whole household, with a separate account for eac
 2. **Your server keeps it.** `server.py` is a WebDAV folder per account plus the web app and API,
    all from the same files. Nothing else stores your data.
 3. **You look.** The web app, the iPhone app and the widgets all read from your server. Books you
-   send from the web wait in `inbox/` until the e-reader downloads them into its Inbox folder.
+   send from the web wait in `inbox/` until the e-reader downloads them into its home folder.
 
 Each part signs in its own way, so a lost e-reader never exposes your account password:
 

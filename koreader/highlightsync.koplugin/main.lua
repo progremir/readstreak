@@ -10,8 +10,8 @@ Files are written to an outbox first, so highlights made offline are sent the
 next time the Kindle is online.
 
 Books sent from the website wait in <server folder>/inbox/. Whenever the
-e-reader is online (and from the Tools menu) each one is downloaded into an
-Inbox folder in the home folder, then deleted from the server.
+e-reader is online (and from the Tools menu) each one is downloaded into the
+home folder, then deleted from the server.
 --]]--
 
 local DataStorage = require("datastorage")
@@ -86,13 +86,13 @@ local function list_folder(url, user, pass)
     return files
 end
 
-local function inbox_folder()
+local function home_folder()
     local home = G_reader_settings:readSetting("home_dir")
     if not home then
         local ok, util = pcall(require, "apps/filemanager/filemanagerutil")
         home = ok and util.getDefaultDir and util.getDefaultDir()
     end
-    return (home or DataStorage:getDataDir()):gsub("/+$", "") .. "/Inbox"
+    return (home or DataStorage:getDataDir()):gsub("/+$", "")
 end
 
 -- Where a book named `name` should go: its own name, unless another file already has it.
@@ -276,8 +276,7 @@ function HighlightSync:_fetchInbox(interactive)
         if interactive then UIManager:show(InfoMessage:new{ text = _("No new books."), timeout = 3 }) end
         return
     end
-    local dir = inbox_folder()
-    lfs.mkdir(dir)
+    local dir = home_folder()
     local got = {}
     for _i, f in ipairs(files) do  -- not `_`, which is gettext here
         local url = base .. url_escape(f.name)
@@ -308,7 +307,7 @@ function HighlightSync:_fetchInbox(interactive)
     local FileManager = require("apps/filemanager/filemanager")
     if FileManager.instance then FileManager.instance:onRefresh() end
     UIManager:show(InfoMessage:new{
-        text = T(_("New in Inbox:\n%1"), table.concat(got, "\n")),
+        text = T(_("New books:\n%1"), table.concat(got, "\n")),
         timeout = 5,
     })
 end

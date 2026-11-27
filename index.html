@@ -572,7 +572,7 @@ const BOOK_FILTERS = {
   highlighted: ["Highlighted", b => b.highlights.length > 0],
 };
 
-// Books sent from here wait on the server until the e-reader's plugin downloads them into its Inbox folder.
+// Books sent from here wait on the server until the e-reader's plugin downloads them into its home folder.
 const BOOK_TYPES = ["epub", "kepub", "pdf", "djvu", "mobi", "azw", "prc", "fb2", "fbz", "cbz", "xps", "chm", "rtf", "doc", "docx",
                     "txt", "md", "html", "htm", "odt"];
 let INBOX = [];
@@ -624,7 +624,7 @@ function sendSheetHTML() {
   return `<div class="sheet-bg" data-close></div>
     <div class="sheet" role="dialog" aria-label="Send books to your e-reader">
       <div class="sheet-head"><b>Send to e-reader</b><button class="link" data-close>Close</button></div>
-      <p>Books go to the <b>Inbox</b> folder on your e-reader the next time it's online.</p>
+      <p>Books go to your e-reader's book folder the next time it's online.</p>
       <label class="drop" id="drop"><b>Choose books</b>or drop them here · EPUB, PDF, MOBI, FB2, CBZ…
         <input type="file" id="sendfile" multiple></label>
       ${sending.length ? `<h3>Sending</h3><div>${sending.map(([u, i]) => `
